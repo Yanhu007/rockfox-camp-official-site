@@ -1,0 +1,51 @@
+name: Release Camp website
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: camp-website-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production-site
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check routing and stage static files
+        run: |
+          node --check downloads.js
+          node --test test/worker.test.mjs
+          node scripts/stage-site.mjs
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/camp-wrangler" --no-audit --no-fund --save-exact wrangler@4.176.0
+      - name: Deploy to Cloudflare with Infisical OIDC
+        env:
+          INFISICAL_SITE_PROJECT_ID: ${{ vars.INFISICAL_SITE_PROJECT_ID }}
+          INFISICAL_SITE_IDENTITY_ID: ${{ vars.INFISICAL_SITE_IDENTITY_ID }}
+          INFISICAL_REGION: ${{ vars.INFISICAL_REGION || 'us' }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: node scripts/deploy-site.mjs "$RUNNER_TEMP/camp-wrangler/node_modules/wrangler/bin/wrangler.js"
+      - name: Verify public site
+        run: |
+          url=https://www.rockfoxai.com/products/camp
+          curl --fail --silent --show-error --location --retry 4 "$url" -o "$RUNNER_TEMP/camp.html"
+          cmp index.html "$RUNNER_TEMP/camp.html"
+          for file in styles.css downloads.js assets/camp.svg assets/route-map.svg; do
+            curl --fail --silent --show-error --retry 4 "$url/$file" -o "$RUNNER_TEMP/camp-asset"
+            cmp "$file" "$RUNNER_TEMP/camp-asset"
+          done

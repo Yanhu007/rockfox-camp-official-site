@@ -14,7 +14,14 @@ python -m http.server 4173 --bind 127.0.0.1
 
 ## 发布与维护
 
-站点无需构建。可在 GitHub Pages 选择 **Deploy from a branch**，以 `main` 的 `/(root)` 为发布来源。站内资源使用相对路径，也可部署到子路径。
+`main` 每次收到新提交（包括合并 PR）时，[发布工作流](.github/workflows/release.yml) 会把官网部署到 Cloudflare Workers，并从 [正式地址](https://www.rockfoxai.com/products/camp) 回读首页与资源。站点无需构建，发布只复制官网文件。入口 `/products/camp` 会保留查询参数，并跳转至 `/products/camp/`，以便相对资源路径正常加载。
+
+首次部署前需要配置：
+
+1. 在 Cloudflare 的 `rockfoxai.com` DNS 中确认 `www` 已存在并启用代理。保留已有源站；如果 `www` 没有源站且只为此 Worker 使用，添加指向 `100::` 的代理 `AAAA` 记录。不要修改 `cdn.rockfoxai.com`。
+2. 在 Cloudflare 创建官网专用 API Token，授予该账户 **Workers Scripts: Edit**，以及 `rockfoxai.com` 区域的 **Zone: Read**、**Workers Routes: Edit**。将令牌保存到官网专用 Infisical 项目的 `prod` 根目录，密钥名为 `CLOUDFLARE_API_TOKEN`。不创建 GitHub Secret，不复用产品 CDN 的 R2 凭据。
+3. 复用 Rockfox 产品共享的 `rockfox-production` 机器身份，授予其官网项目 **Viewer** 权限，不新建身份。OIDC 绑定保留已有产品的发布条件，额外允许官网不可变 Subject `repo:Yanhu007@4241170/rockfox-camp-official-site@1512071203:environment:production-site` 和 `workflow_ref=Yanhu007/rockfox-camp-official-site/.github/workflows/release.yml@refs/heads/main`。官网通过 GitHub 托管运行器的 `push` 事件发布，沿用共享身份的 `actor_id=4241170` 和 Audience `https://github.com/Yanhu007`。共享身份的权限覆盖其关联项目，官网脚本只请求官网项目的部署令牌。
+4. 在 GitHub 创建 `production-site` 环境并限定部署分支为 `main`。在该环境的 **Variables** 配置 `INFISICAL_SITE_PROJECT_ID`（官网项目）和 `INFISICAL_SITE_IDENTITY_ID`（共享身份）；仅当项目位于欧洲区时配置 `INFISICAL_REGION=eu`。这些变量只保存标识，不含令牌。
 
 官网通过 [正式 CDN](https://cdn.rockfoxai.com/apps/camp/production/latest.json) 获取当前版本和版本目录中的 `release.json`，链接到 `.exe` 或 `.dmg` 原件，不固定版本，也不回退到 GitHub Releases。支持跨源读取这两份 JSON；暂停发布时不显示下载链接。能识别系统和芯片时推荐对应安装包，否则保留手动选择，不猜测架构。调整产品文案或平台说明前，先核对产品仓库的接入手册和发行包。
 
