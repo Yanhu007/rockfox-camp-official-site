@@ -10,7 +10,13 @@
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-访问[英文首页](http://127.0.0.1:4173/)或[中文首页](http://127.0.0.1:4173/zh/)。默认使用英文，不按浏览器语言自动跳转。首页和接入指南可在页头切换语言，语言由网址决定，不需要 Cookie。更新内容时同步维护 `index.html`、`guide/index.html` 及 `zh/` 下的对应页面；下载按钮和状态提示由 `downloads.js` 根据页面语言显示。
+访问[英文首页](http://127.0.0.1:4173/)或[中文首页](http://127.0.0.1:4173/zh/)。本地静态服务器只按路径展示页面，不执行 Cloudflare 的地区判断。更新内容时同步维护 `index.html`、`guide/index.html` 及 `zh/` 下的对应页面；下载按钮和状态提示由 `downloads.js` 根据页面语言显示。
+
+## 语言选择
+
+正式站的首页和接入指南由 Worker 读取 `request.cf.country`。未手动选择时，仅 `CN` 默认跳转到对应的简体中文页，其他地区或地区未知时显示英文。直接访问 `/products/camp/zh/` 或 `/products/camp/zh/guide/` 始终优先显示中文，不会改写已保存的偏好。
+
+页头切换通过 `?lang=en` 或 `?lang=zh` 明确指定语言，优先于路径、已保存的偏好和地区。选择保存在仅限 `/products/camp` 的 `camp_lang` Cookie 中，有效期一年；自动判断不写 Cookie，也不需要把 IP 发给第三方。地区跳转使用不可缓存的 `302`，与静态资源和路径规范化分开。运行 `node --test test/worker.test.mjs` 可在本地模拟不同地区和语言选择。
 
 ## 发布与维护
 
