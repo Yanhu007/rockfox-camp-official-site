@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="description" content="Install Rockfox Camp, connect your account, and set up Codex, Claude Desktop, VS Code Copilot, or Google Antigravity.">
+  <title>Setup guide · Rockfox Camp</title>
+  <link rel="alternate" hreflang="en" href="./index.html">
+  <link rel="alternate" hreflang="zh-CN" href="../zh/guide/index.html">
+  <link rel="icon" href="../assets/camp.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../index.html">
+      <img src="../assets/camp.svg" width="30" height="30" alt="">
+      <span>Rockfox Camp</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#workspace">How it works</a>
+      <a href="./index.html" aria-current="page">Guide</a>
+      <a href="../index.html#download">Download</a>
+      <a class="source-link" href="https://github.com/Yanhu007/rockfox-camp">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="language-link" href="../zh/guide/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+  </header>
+
+  <main class="guide-shell wrap" id="main" tabindex="-1">
+    <div class="section-intro guide-intro">
+      <p class="eyebrow hero-label"><span aria-hidden="true"></span>Desktop · Quick start</p>
+      <h1>Setup guide</h1>
+      <p>Connect your GitHub Copilot account to Codex, from installing Camp to getting your first reply.</p>
+      <nav class="guide-toc" aria-label="On this page">
+        <a href="#setup">First connection</a>
+        <a href="#clients">App requirements</a>
+        <a href="#troubleshooting">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="guide-content">
+      <section id="setup" class="guide-section" aria-labelledby="setup-title">
+        <h2 id="setup-title">First connection</h2>
+        <ol class="feature-list">
+          <li>
+            <span class="feature-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Install Camp</h3>
+              <p><a href="../index.html#download">Download the installer</a> for your computer. Run the <code>.exe</code> on Windows or open the <code>.dmg</code> on macOS and follow the prompts. The desktop app includes the local service. You don’t need to install the Camp CLI.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Connect your account</h3>
+              <p>Open the provider connections page in Camp and add an account. Choose your GitHub account type and authorize access. Return to Camp to see your available models.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Set up Codex</h3>
+              <p>In the clients section, add Codex. Review the model and settings, then confirm the setup. If Camp can’t install Codex automatically, follow the instructions to install it and have Camp check again.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">04</span>
+            <div>
+              <h3>Send a test message</h3>
+              <p>Launch Codex from your list of connected apps. Select the model you just connected and send a short message without sensitive information. A reply confirms the model is working.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="clients" class="guide-section" aria-labelledby="clients-title">
+        <h2 id="clients-title">App requirements</h2>
+        <dl class="guide-clients">
+          <div>
+            <dt>Codex</dt>
+            <dd>Choose a model that supports the Responses API. Camp can install the desktop app on Macs with Apple silicon. On Windows and Intel Macs, follow the official installation instructions.</dd>
+          </div>
+          <div>
+            <dt>Claude Desktop</dt>
+            <dd>Camp sets up a separate third-party connection. In Claude Desktop, choose a model that supports the Messages API.</dd>
+          </div>
+          <div>
+            <dt>VS Code Copilot</dt>
+            <dd>In VS Code, open Manage Language Models and add a Custom Endpoint. Follow Camp’s instructions to enter the local key in VS Code’s password prompt, then return to Camp to finish setup.</dd>
+          </div>
+          <div>
+            <dt>Google Antigravity</dt>
+            <dd>Only Gemini models that support the Chat API are compatible. You can’t use gateway mode and Google sign-in at the same time.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="troubleshooting" class="guide-section" aria-labelledby="troubleshooting-title">
+        <h2 id="troubleshooting-title">FAQ</h2>
+        <details>
+          <summary>Why isn’t my model listed?</summary>
+          <p>Check your subscription and your organization’s policies, then review the app requirements above. Not every app supports every model on your account.</p>
+        </details>
+        <details>
+          <summary>Why am I not getting a reply?</summary>
+          <p>Check that Camp’s local service is running, your account is still authorized, and the app is using the model you connected. If it still fails, check the request diagnostics in Camp.</p>
+        </details>
+        <details>
+          <summary>Which providers can I connect?</summary>
+          <p>Camp supports GitHub Copilot. Microsoft 365 Copilot support is experimental and available only on Windows. You can’t add self-hosted models yet.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="../index.html">
+      <img src="../assets/camp.svg" width="26" height="26" alt="">
+      <span>Rockfox Camp</span>
+    </a>
+    <nav class="footer-nav" aria-label="Project links">
+      <a href="https://github.com/Yanhu007/rockfox-camp/releases">Releases</a>
+      <a href="https://github.com/Yanhu007/rockfox-camp/issues">Report an issue</a>
+      <a href="https://github.com/Yanhu007/rockfox-camp/blob/main/LICENSE">MIT license</a>
+    </nav>
+  </footer>
+</body>
+</html>

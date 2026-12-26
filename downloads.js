@@ -1,9 +1,10 @@
 const cdn = 'https://cdn.rockfoxai.com/apps/camp/production/';
+const chinese = document.documentElement.lang === 'zh-CN';
 const installers = new Map([
   ['windows-x64', ['Windows · x64', 'exe']],
   ['windows-arm64', ['Windows · ARM64', 'exe']],
   ['macos-x64', ['macOS · Intel', 'dmg']],
-  ['macos-arm64', ['macOS · Apple 芯片', 'dmg']],
+  ['macos-arm64', [chinese ? 'macOS · Apple 芯片' : 'macOS · Apple silicon', 'dmg']],
 ]);
 
 async function fetchJson(url) {
@@ -63,18 +64,20 @@ async function detectInstaller() {
 
 async function showDownloads() {
   const status = document.getElementById('download-status');
-  status.textContent = '正在查找最新版本…';
+  status.textContent = chinese ? '正在查找最新版本…' : 'Checking for the latest release…';
   try {
     const release = await loadInstallers();
     if (!release) {
-      status.textContent = '当前暂停提供下载，请稍后再试。';
+      status.textContent = chinese ? '当前暂停提供下载，请稍后再试。' : 'Downloads are paused. Please try again later.';
       return;
     }
     const { version, links } = release;
     for (const link of document.querySelectorAll('[data-installer]')) {
       link.href = links.get(link.dataset.installer);
     }
-    status.textContent = `当前版本 ${version}。请选择对应的系统和芯片。`;
+    status.textContent = chinese
+      ? `当前版本 ${version}。请选择对应的系统和芯片。`
+      : `Version ${version}. Choose the installer for your computer.`;
 
     const target = await detectInstaller();
     if (!target) return;
@@ -82,12 +85,16 @@ async function showDownloads() {
     for (const id of ['hero-download', 'recommended-download']) {
       const link = document.getElementById(id);
       link.href = links.get(target);
-      link.firstElementChild.textContent = `下载 ${label}`;
+      link.firstElementChild.textContent = chinese ? `下载 ${label}` : `Download for ${label}`;
     }
-    status.textContent = `当前版本 ${version}。也可为其他设备下载安装包。`;
+    status.textContent = chinese
+      ? `当前版本 ${version}。也可为其他设备下载安装包。`
+      : `Version ${version}. You can also download Camp for another device.`;
   } catch (error) {
     console.error('Could not load Camp installers.', error);
-    status.textContent = '暂时无法获取下载链接，请刷新页面重试。';
+    status.textContent = chinese
+      ? '暂时无法获取下载链接，请刷新页面重试。'
+      : 'Couldn’t load the download links. Refresh the page to try again.';
   }
 }
 

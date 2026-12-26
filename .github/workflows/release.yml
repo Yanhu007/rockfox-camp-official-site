@@ -43,8 +43,10 @@ jobs:
       - name: Verify public site
         run: |
           url=https://www.rockfoxai.com/products/camp
-          curl --fail --silent --show-error --location --retry 4 "$url" -o "$RUNNER_TEMP/camp.html"
-          cmp index.html "$RUNNER_TEMP/camp.html"
+          for path in '' /guide /zh /zh/guide; do
+            curl --fail --silent --show-error --location --retry 4 "$url$path" -o "$RUNNER_TEMP/camp.html"
+            cmp ".$path/index.html" "$RUNNER_TEMP/camp.html"
+          done
           for file in styles.css downloads.js assets/camp.svg assets/route-map.svg; do
             curl --fail --silent --show-error --retry 4 "$url/$file" -o "$RUNNER_TEMP/camp-asset"
             cmp "$file" "$RUNNER_TEMP/camp-asset"

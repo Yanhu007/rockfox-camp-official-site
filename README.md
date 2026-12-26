@@ -10,11 +10,11 @@
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-访问 [本地首页](http://127.0.0.1:4173/)。
+访问[英文首页](http://127.0.0.1:4173/)或[中文首页](http://127.0.0.1:4173/zh/)。默认使用英文，不按浏览器语言自动跳转。首页和接入指南可在页头切换语言，语言由网址决定，不需要 Cookie。更新内容时同步维护 `index.html`、`guide/index.html` 及 `zh/` 下的对应页面；下载按钮和状态提示由 `downloads.js` 根据页面语言显示。
 
 ## 发布与维护
 
-`main` 每次收到新提交（包括合并 PR）时，[发布工作流](.github/workflows/release.yml) 会把官网部署到 Cloudflare Workers，并从 [正式地址](https://www.rockfoxai.com/products/camp) 回读首页与资源。站点无需构建，发布只复制官网文件。入口 `/products/camp` 会保留查询参数，并跳转至 `/products/camp/`，以便相对资源路径正常加载。
+`main` 每次收到新提交（包括合并 PR）时，[发布工作流](.github/workflows/release.yml) 会把官网部署到 Cloudflare Workers，并从正式地址回读[首页](https://www.rockfoxai.com/products/camp)和[接入指南](https://www.rockfoxai.com/products/camp/guide/)及静态资源。站点无需构建，发布只复制官网文件。首页和接入指南的入口会保留查询参数，并规范为带尾斜杠的路径，以便相对资源路径正常加载。
 
 首次部署前需要配置：
 

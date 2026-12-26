@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="description" content="从安装 Rockfox Camp 到连通第一条消息：连接模型账户，配置 Codex、Claude Desktop、VS Code Copilot 或 Google Antigravity。">
+  <title>接入指南 · Rockfox Camp</title>
+  <link rel="alternate" hreflang="en" href="../../guide/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="./index.html">
+  <link rel="icon" href="../../assets/camp.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="../index.html">
+      <img src="../../assets/camp.svg" width="30" height="30" alt="">
+      <span>Rockfox Camp</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../index.html#workspace">怎么用</a>
+      <a href="./index.html" aria-current="page">接入指南</a>
+      <a href="../index.html#download">下载</a>
+      <a class="source-link" href="https://github.com/Yanhu007/rockfox-camp">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="language-link" href="../../guide/index.html" lang="en" hreflang="en">English</a>
+  </header>
+
+  <main class="guide-shell wrap" id="main" tabindex="-1">
+    <div class="section-intro guide-intro">
+      <p class="eyebrow hero-label"><span aria-hidden="true"></span>桌面版 · 快速开始</p>
+      <h1>接入指南</h1>
+      <p>以 GitHub Copilot 和 Codex 为例，从安装 Camp 到在 Codex 里收到第一条回复。</p>
+      <nav class="guide-toc" aria-label="本页目录">
+        <a href="#setup">首次接入</a>
+        <a href="#clients">客户端要求</a>
+        <a href="#troubleshooting">常见问题</a>
+      </nav>
+    </div>
+
+    <div class="guide-content">
+      <section id="setup" class="guide-section" aria-labelledby="setup-title">
+        <h2 id="setup-title">首次接入</h2>
+        <ol class="feature-list">
+          <li>
+            <span class="feature-number" aria-hidden="true">01</span>
+            <div>
+              <h3>安装 Camp</h3>
+              <p>从<a href="../index.html#download">官网下载区</a>选择与你电脑匹配的安装包。Windows 运行 <code>.exe</code>；macOS 打开 <code>.dmg</code>，按提示安装。桌面版自带本机服务，无需另外安装 Camp CLI。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">02</span>
+            <div>
+              <h3>连接模型账户</h3>
+              <p>打开 Camp，在「供应商连接」里点「添加账户」。选择对应的 GitHub 账户类型，按提示完成授权，再回到 Camp 查看该账户可用的模型。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">03</span>
+            <div>
+              <h3>选择并配置客户端</h3>
+              <p>在「客户端接入 → 添加客户端」中选 Codex，核对模型和配置，再点「一键接入」。如果当前平台不支持自动安装，先按指引安装客户端，再回到 Camp 重新检测。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">04</span>
+            <div>
+              <h3>在客户端里验证</h3>
+              <p>从「我的客户端」启动 Codex，选中接入的模型，发一条不含敏感信息的短消息。能收到回复，才算接入成功。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="clients" class="guide-section" aria-labelledby="clients-title">
+        <h2 id="clients-title">客户端要求</h2>
+        <dl class="guide-clients">
+          <div>
+            <dt>Codex</dt>
+            <dd>需要兼容 Responses 接口的模型。Apple 芯片 Mac 可由 Camp 自动安装桌面版；Windows 和 Intel Mac 按官方指引安装。</dd>
+          </div>
+          <div>
+            <dt>Claude Desktop</dt>
+            <dd>Camp 会配置独立的第三方连接。打开 Claude Desktop 后，在应用内选择兼容 Messages 接口的模型。</dd>
+          </div>
+          <div>
+            <dt>VS Code Copilot</dt>
+            <dd>在 VS Code 的语言模型管理中添加自定义端点，按 Camp 指引在 VS Code 的密钥输入框中填写本机密钥，再回 Camp 完成接入。</dd>
+          </div>
+          <div>
+            <dt>Google Antigravity</dt>
+            <dd>只接入兼容 Chat 接口的 Gemini 模型。网关模式与 Google 登录不能同时使用。</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="troubleshooting" class="guide-section" aria-labelledby="troubleshooting-title">
+        <h2 id="troubleshooting-title">常见问题</h2>
+        <details>
+          <summary>为什么列表里没有想用的模型？</summary>
+          <p>先确认账户订阅和组织策略是否允许使用该模型，再核对客户端的兼容要求。同一个账户里可用的模型，不一定每个客户端都能使用。</p>
+        </details>
+        <details>
+          <summary>配置好了，客户端为什么没有回复？</summary>
+          <p>确认 Camp 本机服务在运行、账户授权仍有效，并且客户端选中了接入的模型。仍有问题时，在 Camp 的请求诊断中查看失败原因。</p>
+        </details>
+        <details>
+          <summary>目前支持哪些模型来源？</summary>
+          <p>当前支持 GitHub Copilot；Microsoft 365 Copilot 仅在 Windows 上提供实验性支持。暂不支持直接添加自部署模型。</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="../index.html">
+      <img src="../../assets/camp.svg" width="26" height="26" alt="">
+      <span>Rockfox Camp</span>
+    </a>
+    <nav class="footer-nav" aria-label="项目链接">
+      <a href="https://github.com/Yanhu007/rockfox-camp/releases">发行记录</a>
+      <a href="https://github.com/Yanhu007/rockfox-camp/issues">反馈问题</a>
+      <a href="https://github.com/Yanhu007/rockfox-camp/blob/main/LICENSE">MIT 许可</a>
+    </nav>
+  </footer>
+</body>
+</html>
