@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 374" fill="none">
+  <defs>
+    <pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse">
+      <path d="M0 33V0H33" stroke="#9ca78d" opacity=".13"/>
+    </pattern>
+    <path id="ridge" d="M-119 36C-133 1-104-34-75-52S-40-117 0-118s58 33 83 53 89 29 96 64-48 64-85 69-56 24-92 23-103-11-121-55Z"/>
+    <path id="slope" d="M-98 51C-129 26-127-1-106-20s57-30 69-54 36-37 63-26 30 38 52 51 80 21 76 57-40 38-75 39-50 35-89 33-67-13-88-29Z"/>
+    <path id="trail" d="M104 243C175 243 178 174 237 175s64 17 98-7c64-44 96 34 138-13 27-30 28-47 60-47"/>
+  </defs>
+  <path d="M0 0h660v374H0z" fill="url(#grid)"/>
+  <g stroke="#8c9d78" opacity=".32" stroke-width=".85">
+    <g transform="translate(120 67) rotate(-21)">
+      <use href="#ridge" transform="scale(.19)"/>
+      <use href="#ridge" transform="scale(.30)"/>
+      <use href="#ridge" transform="scale(.42)"/>
+      <use href="#ridge" transform="scale(.54)"/>
+      <use href="#ridge" transform="scale(.68)"/>
+      <use href="#ridge" transform="scale(.81)"/>
+      <use href="#ridge" transform="scale(.95)"/>
+      <use href="#ridge" transform="scale(1.1)"/>
+      <use href="#ridge" transform="scale(1.25)"/>
+      <use href="#ridge" transform="scale(1.42)"/>
+    </g>
+    <g transform="translate(485 326) rotate(18)">
+      <use href="#slope" transform="scale(.22)"/>
+      <use href="#slope" transform="scale(.34)"/>
+      <use href="#slope" transform="scale(.46)"/>
+      <use href="#slope" transform="scale(.58)"/>
+      <use href="#slope" transform="scale(.70)"/>
+      <use href="#slope" transform="scale(.83)"/>
+      <use href="#slope" transform="scale(.97)"/>
+      <use href="#slope" transform="scale(1.12)"/>
+      <use href="#slope" transform="scale(1.29)"/>
+      <use href="#slope" transform="scale(1.48)"/>
+    </g>
+    <g transform="translate(656 18) rotate(-29)">
+      <use href="#ridge" transform="scale(.34)"/>
+      <use href="#ridge" transform="scale(.48)"/>
+      <use href="#ridge" transform="scale(.62)"/>
+      <use href="#ridge" transform="scale(.77)"/>
+      <use href="#ridge" transform="scale(.91)"/>
+    </g>
+  </g>
+  <g stroke="#aab4a0" opacity=".5" stroke-width="1">
+    <path d="M617 37v28m-14-14h28m-19 5 5-14 5 14-5-3z"/>
+    <path d="M31 337v-7h43v7m-22-7v7"/>
+    <path d="M26 27h12m-6-6v12m575 309h12m-6-6v12M285 44h8m-4-4v8m-6 247h8m-4-4v8"/>
+  </g>
+  <use href="#trail" stroke="#1e231d" stroke-width="7"/>
+  <use href="#trail" stroke="#ffa36e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6"/>
+  <g fill="#1e231d" stroke="#ffa36e" stroke-width="1.5">
+    <circle cx="104" cy="243" r="8"/>
+    <circle cx="533" cy="108" r="8"/>
+    <circle cx="335" cy="168" r="34"/>
+  </g>
+  <g fill="#ffa36e">
+    <circle cx="104" cy="243" r="2.4"/>
+    <circle cx="533" cy="108" r="2.4"/>
+  </g>
+  <circle cx="335" cy="168" r="42" stroke="#ffa36e" stroke-opacity=".5" stroke-dasharray="1 5" stroke-linecap="round"/>
+</svg>
