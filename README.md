@@ -1,6 +1,6 @@
 # Rockfox Camp 官网
 
-这是 [Rockfox Camp](https://github.com/Yanhu007/rockfox-camp) 的独立官网仓库。这里维护产品介绍和安装入口；产品代码、接入手册和安装包由产品仓库维护。
+这是 [Rockfox Camp](https://github.com/Yanhu007/rockfox-camp) 的独立官网仓库。这里维护中英文产品介绍、接入指南和安装入口；产品代码、技术文档和安装包由产品仓库维护。
 
 ## 本地预览
 
@@ -31,4 +31,8 @@ python -m http.server 4173 --bind 127.0.0.1
 
 官网通过 [正式 CDN](https://cdn.rockfoxai.com/apps/camp/production/latest.json) 获取当前版本和版本目录中的 `release.json`，链接到 `.exe` 或 `.dmg` 原件，不固定版本，也不回退到 GitHub Releases。支持跨源读取这两份 JSON；暂停发布时不显示下载链接。能识别系统和芯片时推荐对应安装包，否则保留手动选择，不猜测架构。调整产品文案或平台说明前，先核对产品仓库的接入手册和发行包。
 
-营火标志 `assets/camp.svg` 来自产品仓库的 [Camp 品牌素材](https://github.com/Yanhu007/rockfox-camp/tree/main/docs/brand)，许可见 `assets/LICENSE`。
+## 内容与素材
+
+首页的服务商、桌面应用和 CLI 直接链接到同语言指南中的对应锚点。两种语言应使用相同的锚点。兼容性和安装方式以正式版的[客户端目录](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/clientRegistry.mjs)、[安装判定](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/clientManager.mjs)和[部署手册](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/docs/deployment.md)为准。更新时同时核对服务商授权、客户端模型要求及平台差异。
+
+营火标志 `assets/camp.svg` 来自产品仓库的 [Camp 品牌素材](https://github.com/Yanhu007/rockfox-camp/tree/main/docs/brand)。`assets/picker-*.webp` 为 v0.1.11 的「添加客户端」面板截图，使用正式版界面及 Windows 客户端目录离线渲染，分别筛选桌面和 CLI，未连接用户账号或检测本机安装。服务商和客户端图标取自 `@lobehub/icons-static-svg` 1.107.0，许可见 `assets/LICENSE`。新增静态资源时同步更新 `scripts/stage-site.mjs` 的发布清单。

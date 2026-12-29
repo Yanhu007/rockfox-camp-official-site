@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e8">
-  <meta name="description" content="用 Rockfox Camp 把已有的模型接入 Codex、Claude Desktop 等应用。选好兼容的模型和应用，Camp 帮你完成配置，部分应用还支持自动安装。">
+  <meta name="description" content="用 Rockfox Camp 把你选择的模型服务接入 Claude、Codex 和 Antigravity。在 Windows 和 macOS 上安装、配置和更新桌面应用与命令行工具。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rockfox Camp · 在熟悉的工具里，用喜欢的模型。">
-  <meta property="og:description" content="用 Rockfox Camp 把已有的模型接入 Codex、Claude Desktop 等应用。选好兼容的模型和应用，Camp 帮你完成配置，部分应用还支持自动安装。">
+  <meta property="og:description" content="用 Rockfox Camp 把你选择的模型服务接入 Claude、Codex 和 Antigravity。在 Windows 和 macOS 上安装、配置和更新桌面应用与命令行工具。">
   <title>Rockfox Camp · 在熟悉的工具里，用喜欢的模型。</title>
   <link rel="alternate" hreflang="en" href="../index.html">
   <link rel="alternate" hreflang="zh-CN" href="./index.html">
@@ -39,71 +39,130 @@
           <span>在熟悉的工具里，</span>
           <span class="accent">用喜欢的模型。</span>
         </h1>
-        <p class="hero-description">选好应用和兼容的模型，点「一键接入」，Camp 就会帮你完成配置。部分应用还支持自动安装。</p>
+        <p class="hero-description">在 Claude、Codex 和 Antigravity 里，自由选择模型服务商。Camp 帮你配置桌面应用和命令行工具，并在支持的平台上自动安装。</p>
         <div class="hero-actions">
           <a class="primary-link" id="hero-download" href="#download"><span>下载 Camp</span> <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="./guide/index.html">查看接入指南 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="./guide/index.html#compatibility">查看兼容性 <span aria-hidden="true">→</span></a>
         </div>
         <p class="hero-meta">Windows / macOS <span aria-hidden="true">·</span> MIT 开源</p>
       </div>
 
       <figure class="route-map">
         <figcaption class="map-bar">
-          <span>模型与客户端接入</span>
-          <span class="map-index" aria-hidden="true">FIG. 01</span>
+          <span>模型服务商</span>
+          <span>桌面应用与命令行</span>
         </figcaption>
         <div class="map-stage">
-          <div class="map-node map-account"><strong>模型来源</strong><span>云端或自部署</span></div>
-          <div class="map-node map-camp"><strong>Camp</strong><span>配置客户端</span></div>
-          <img class="map-logo" src="../assets/camp.svg" width="40" height="40" alt="">
-          <div class="map-node map-client"><strong>Agent 客户端</strong><span>按需选择</span></div>
+          <ul class="map-providers" aria-label="模型服务商接入指南">
+            <li><a href="./guide/index.html#github-copilot"><img class="mono-mark" src="../assets/githubcopilot.svg" alt="">GitHub Copilot</a></li>
+            <li><a href="./guide/index.html#m365"><img src="../assets/copilot-color.svg" alt="">Microsoft 365 Copilot</a></li>
+            <li><a href="./guide/index.html#zhipu"><img src="../assets/zhipu-color.svg" alt="">智谱 GLM</a></li>
+            <li><a href="./guide/index.html#agnes"><img class="mono-mark" src="../assets/agnesai.svg" alt="">Agnes AI</a></li>
+          </ul>
+          <div class="map-hub"><img src="../assets/camp.svg" alt="">Camp</div>
+          <ul class="map-clients" aria-label="桌面应用与命令行接入指南">
+            <li><a href="./guide/index.html#anthropic"><img src="../assets/claude-color.svg" alt=""><span>Anthropic<small>Claude Desktop<br>Claude Code</small></span></a></li>
+            <li><a href="./guide/index.html#openai"><img class="mono-mark" src="../assets/openai.svg" alt=""><span>OpenAI<small>Codex App<br>Codex CLI</small></span></a></li>
+            <li><a href="./guide/index.html#google"><img src="../assets/antigravity-color.svg" alt=""><span>Google<small>Antigravity App<br>Antigravity CLI</small></span></a></li>
+          </ul>
         </div>
-        <p class="map-bar map-note"><span class="map-key" aria-hidden="true"></span><span>两端独立选择。<a href="#download">查看当前支持范围</a></span></p>
+        <p class="map-bar map-note">可用模型取决于账号权限和客户端兼容性。<a href="./guide/index.html#providers">接入服务商 →</a></p>
       </figure>
     </section>
 
-    <div class="client-band">
-      <div class="wrap client-band-inner">
-        <p class="eyebrow">支持的客户端</p>
-        <ul class="client-list" aria-label="支持的客户端">
-          <li>Codex</li>
-          <li>Claude Desktop</li>
-          <li>VS Code Copilot</li>
-          <li>Google Antigravity <small>仅 Gemini</small></li>
-        </ul>
+    <section class="client-band" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        <h2 id="clients-title">三大平台，桌面与终端。</h2>
+        <div class="platform-grid">
+          <div>
+            <h3><img src="../assets/claude-color.svg" alt="">Anthropic</h3>
+            <a class="desktop" href="./guide/index.html#claude-desktop">Claude Desktop</a>
+            <a class="cli" href="./guide/index.html#claude-code">Claude Code</a>
+          </div>
+          <div>
+            <h3><img src="../assets/openai.svg" alt="">OpenAI</h3>
+            <a class="desktop" href="./guide/index.html#codex-app">Codex App</a>
+            <a class="cli" href="./guide/index.html#codex-cli">Codex CLI</a>
+          </div>
+          <div>
+            <h3><img src="../assets/antigravity-color.svg" alt="">Google</h3>
+            <a class="desktop" href="./guide/index.html#antigravity-app">Antigravity App</a>
+            <a class="cli" href="./guide/index.html#antigravity-cli">Antigravity CLI</a>
+          </div>
+        </div>
+        <p>还支持 <a href="./guide/index.html#vscode">VS Code Copilot →</a></p>
       </div>
-    </div>
+    </section>
+
+    <section class="examples wrap" aria-labelledby="examples-title">
+      <div class="section-intro">
+        <p class="eyebrow">搭配示例</p>
+        <h2 id="examples-title">模型服务商，<br>由你选择。</h2>
+        <a class="text-link" href="./guide/index.html#providers">接入模型服务商 <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <img src="../assets/zhipu-color.svg" alt="">
+          <div>
+            <h3>在 Claude Code 里用智谱 GLM</h3>
+            <p>在 Camp 中添加智谱 API Key，把 GLM 设为 Claude Code 的默认模型。新建终端会话就能用。</p>
+          </div>
+        </li>
+        <li>
+          <img src="../assets/githubcopilot.svg" alt="">
+          <div>
+            <h3>在 Codex 里用 Copilot 模型</h3>
+            <p>从 GitHub Copilot 订阅中选一个兼容的模型。Codex 桌面版和 CLI 共用一份配置，从桌面切到终端也不用重新设置。</p>
+          </div>
+        </li>
+        <li>
+          <img src="../assets/agnesai.svg" alt="">
+          <div>
+            <h3>在 Antigravity 里用 Agnes 3.0 Flash</h3>
+            <p>通过网关模式接入 Agnes AI。Antigravity 桌面版和 CLI 独立配置，可以分别选择模型。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
     <section class="workspace wrap" id="workspace" aria-labelledby="workspace-title">
-      <div class="section-intro">
-        <p class="eyebrow section-label">三步完成接入</p>
-        <h2 id="workspace-title">把 Codex 接入<br class="wide-break">现有订阅</h2>
-        <p>以 GitHub Copilot 和 Codex 为例，分三步完成接入。</p>
-        <a class="text-link" href="./guide/index.html">查看完整接入步骤 <span aria-hidden="true">→</span></a>
+      <div>
+        <p class="eyebrow">三步接入</p>
+        <h2 id="workspace-title">从安装到第一次对话。</h2>
+        <ol class="feature-list">
+          <li>
+            <span class="feature-number" aria-hidden="true">01</span>
+            <div>
+              <h3>连接模型服务商</h3>
+              <p>打开 Camp，登录已有账号或添加 API Key，查看该账号下的模型。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">02</span>
+            <div>
+              <h3>选择桌面应用或命令行工具</h3>
+              <p>核对兼容模型，点「一键接入」。Camp 会配置已安装的客户端，或帮你安装缺少的应用。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-number" aria-hidden="true">03</span>
+            <div>
+              <h3>开始对话</h3>
+              <p>从「我的客户端」启动应用或新建终端会话。以后也可以在这里检查新版本，为支持的客户端一键升级。</p>
+            </div>
+          </li>
+        </ol>
+        <a class="text-link" href="./guide/index.html">查看接入指南 <span aria-hidden="true">→</span></a>
       </div>
-      <ol class="feature-list">
-        <li>
-          <span class="feature-number" aria-hidden="true">01</span>
-          <div>
-            <h3>连接 GitHub Copilot 账号</h3>
-            <p>在「供应商连接」中完成登录，Camp 会显示该账号当前可用的模型。</p>
-          </div>
-        </li>
-        <li>
-          <span class="feature-number" aria-hidden="true">02</span>
-          <div>
-            <h3>选择兼容模型，配置 Codex</h3>
-            <p>在「添加客户端」中选择 Codex、确认模型和配置。Apple 芯片的 Mac 支持自动安装 Codex 桌面版；Windows 和 Intel Mac 可按提示从官方安装。已经安装则无需重复下载。</p>
-          </div>
-        </li>
-        <li>
-          <span class="feature-number" aria-hidden="true">03</span>
-          <div>
-            <h3>启动 Codex，开始工作</h3>
-            <p>从「我的客户端」启动并使用 Codex。需要更换客户端时，回到 Camp 为其他受支持的工具配置兼容模型。</p>
-          </div>
-        </li>
-      </ol>
+      <figure class="picker">
+        <figcaption>Windows 版 Camp · 添加客户端</figcaption>
+        <input type="radio" id="desktop-view" name="picker" checked>
+        <label for="desktop-view">桌面应用</label>
+        <input type="radio" id="cli-view" name="picker">
+        <label for="cli-view">命令行</label>
+        <img class="desktop-view" src="../assets/picker-desktop.webp" width="940" height="870" loading="lazy" alt="按桌面应用筛选，显示 ChatGPT / Codex、Claude Desktop 和 Google Antigravity App。">
+        <img class="cli-view" src="../assets/picker-cli.webp" width="940" height="870" loading="lazy" alt="按 CLI 筛选，显示 Codex CLI、Claude Code 和 Google Antigravity CLI。">
+      </figure>
     </section>
 
     <section class="download" id="download" aria-labelledby="download-title">
@@ -111,10 +170,10 @@
         <div class="section-intro">
           <p class="eyebrow section-label">Rockfox Camp</p>
           <h2 id="download-title">下载桌面版</h2>
-          <p>当前支持 GitHub Copilot。Microsoft 365 Copilot 仅在 Windows 上提供实验性支持。暂不支持添加自部署模型。</p>
+          <p>Windows 和 macOS 均可接入 GitHub Copilot、智谱 GLM 和 Agnes AI。Microsoft 365 Copilot 仅在 Windows 上提供实验性支持。</p>
           <div class="download-actions">
             <a class="primary-link" id="recommended-download" href="#installers"><span>选择安装包</span> <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="https://github.com/Yanhu007/rockfox-camp/blob/main/docs/cli.md">命令行手册 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="./guide/index.html#setup">快速开始 <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="download-guide" id="installers">

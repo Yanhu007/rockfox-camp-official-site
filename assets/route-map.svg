@@ -1,14 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 374" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 374" fill="none" preserveAspectRatio="none">
   <defs>
     <pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse">
       <path d="M0 33V0H33" stroke="#9ca78d" opacity=".13"/>
     </pattern>
     <path id="ridge" d="M-119 36C-133 1-104-34-75-52S-40-117 0-118s58 33 83 53 89 29 96 64-48 64-85 69-56 24-92 23-103-11-121-55Z"/>
     <path id="slope" d="M-98 51C-129 26-127-1-106-20s57-30 69-54 36-37 63-26 30 38 52 51 80 21 76 57-40 38-75 39-50 35-89 33-67-13-88-29Z"/>
-    <path id="trail" d="M104 243C175 243 178 174 237 175s64 17 98-7c64-44 96 34 138-13 27-30 28-47 60-47"/>
+    <path id="trails" vector-effect="non-scaling-stroke" d="
+      M224.4 46.75 C300 46.75 252 187 330 187
+      M224.4 140.25 C277 140.25 267 187 330 187
+      M224.4 233.75 C277 233.75 267 187 330 187
+      M224.4 327.25 C300 327.25 252 187 330 187
+      M435.6 62.33 C365 62.33 399 187 330 187
+      M435.6 187 H330
+      M435.6 311.67 C365 311.67 399 187 330 187"/>
   </defs>
   <path d="M0 0h660v374H0z" fill="url(#grid)"/>
-  <g stroke="#8c9d78" opacity=".32" stroke-width=".85">
+  <g stroke="#8c9d78" opacity=".21" stroke-width=".85">
     <g transform="translate(120 67) rotate(-21)">
       <use href="#ridge" transform="scale(.19)"/>
       <use href="#ridge" transform="scale(.30)"/>
@@ -42,20 +49,9 @@
     </g>
   </g>
   <g stroke="#aab4a0" opacity=".5" stroke-width="1">
-    <path d="M617 37v28m-14-14h28m-19 5 5-14 5 14-5-3z"/>
-    <path d="M31 337v-7h43v7m-22-7v7"/>
-    <path d="M26 27h12m-6-6v12m575 309h12m-6-6v12M285 44h8m-4-4v8m-6 247h8m-4-4v8"/>
+    <path d="M330 26v28m-14-14h28m-19 5 5-14 5 14-5-3z"/>
+    <path d="M309 344v-7h42v7m-21-7v7"/>
   </g>
-  <use href="#trail" stroke="#1e231d" stroke-width="7"/>
-  <use href="#trail" stroke="#ffa36e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6"/>
-  <g fill="#1e231d" stroke="#ffa36e" stroke-width="1.5">
-    <circle cx="104" cy="243" r="8"/>
-    <circle cx="533" cy="108" r="8"/>
-    <circle cx="335" cy="168" r="34"/>
-  </g>
-  <g fill="#ffa36e">
-    <circle cx="104" cy="243" r="2.4"/>
-    <circle cx="533" cy="108" r="2.4"/>
-  </g>
-  <circle cx="335" cy="168" r="42" stroke="#ffa36e" stroke-opacity=".5" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <use href="#trails" stroke="#1e231d" stroke-width="5"/>
+  <use href="#trails" stroke="#ffa36e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
 </svg>
