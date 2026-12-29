@@ -35,4 +35,6 @@ python -m http.server 4173 --bind 127.0.0.1
 
 首页的服务商、桌面应用和 CLI 直接链接到同语言指南中的对应锚点。两种语言应使用相同的锚点。兼容性和安装方式以正式版的[客户端目录](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/clientRegistry.mjs)、[安装判定](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/clientManager.mjs)和[部署手册](https://github.com/Yanhu007/rockfox-camp/blob/v0.1.11/docs/deployment.md)为准。更新时同时核对服务商授权、客户端模型要求及平台差异。
 
-营火标志 `assets/camp.svg` 来自产品仓库的 [Camp 品牌素材](https://github.com/Yanhu007/rockfox-camp/tree/main/docs/brand)。`assets/picker-*.webp` 为 v0.1.11 的「添加客户端」面板截图，使用正式版界面及 Windows 客户端目录离线渲染，分别筛选桌面和 CLI，未连接用户账号或检测本机安装。服务商和客户端图标取自 `@lobehub/icons-static-svg` 1.107.0，许可见 `assets/LICENSE`。新增静态资源时同步更新 `scripts/stage-site.mjs` 的发布清单。
+`assets/picker-*.webp` 是用 v0.1.11 的「添加客户端」面板和 Windows 客户端目录离线渲染的预览图，未连接用户账号或检测本机安装。中文页使用原始界面，英文页使用翻译界面文案后渲染的 `*-en.webp`，仅供官网展示。更新时请同时维护两种语言的桌面和 CLI 预览。
+
+营火标志 `assets/camp.svg` 来自产品仓库的 [Camp 品牌素材](https://github.com/Yanhu007/rockfox-camp/tree/main/docs/brand)。服务商和客户端图标取自 `@lobehub/icons-static-svg` 1.107.0，许可见 `assets/LICENSE`。新增静态资源时同步更新 `scripts/stage-site.mjs` 的发布清单。
